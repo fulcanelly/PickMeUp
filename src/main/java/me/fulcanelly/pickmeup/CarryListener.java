@@ -17,9 +17,9 @@ import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Sneak + right-click an entity with an empty hand to carry it (native passengers).
@@ -31,7 +31,7 @@ import java.util.UUID;
 public final class CarryListener implements Listener {
     private final PickMeUp plugin;
     /** carrier -> entity picked up by this plugin. Passengers not listed here are never touched. */
-    private final Map<UUID, UUID> carried = new HashMap<>();
+    private final Map<UUID, UUID> carried = new ConcurrentHashMap<>(); // shared between Folia's region threads
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onInteract(PlayerInteractAtEntityEvent event) {
@@ -42,6 +42,7 @@ public final class CarryListener implements Listener {
         Settings settings = plugin.settings();
 
         if (!player.isSneaking()) return;
+        if (!Folia.isOwnedByCurrentRegion(target)) return; // across a region border, can't touch it from here
         if (player.getInventory().getItemInMainHand().getType() != Material.AIR) return;
         if (!player.getPassengers().isEmpty()) return; // one carried entity at a time
         if (target.getVehicle() != null) return;       // don't steal from another carrier
@@ -84,12 +85,12 @@ public final class CarryListener implements Listener {
         forget(event.getPlayer());
     }
 
+    /** Entries are removed by drop() itself, which on Folia may run later on the carrier's own thread. */
     public void dropAll() {
         for (UUID id : new ArrayList<>(carried.keySet())) {
             Player player = Bukkit.getPlayer(id);
-            if (player != null) drop(player);
+            if (player != null) Folia.runOnOwner(plugin, player, () -> drop(player));
         }
-        carried.clear();
     }
 
     /** Put down whatever this player carries (only if we picked it up). */

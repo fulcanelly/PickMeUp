@@ -4,6 +4,7 @@ description: ${project.description}
 author: ${author}
 main: ${mainClass}
 api-version: 1.13
+folia-supported: true
 
 commands:
   pickmeup:
