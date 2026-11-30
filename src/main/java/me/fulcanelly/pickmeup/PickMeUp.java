@@ -10,7 +10,7 @@ import java.nio.file.Files;
 
 public final class PickMeUp extends JavaPlugin {
     @Getter
-    private Settings settings;
+    private volatile Settings settings; // replaced on reload, read from every Folia region thread
     private CarryListener carryListener;
 
     @Override
