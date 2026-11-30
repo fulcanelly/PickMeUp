@@ -43,9 +43,20 @@ public final class PickMeUp extends JavaPlugin {
         try {
             String yaml = Files.readString(getDataFolder().toPath().resolve("config.yml"));
             config.loadFromString(yaml.replaceAll("(?m)^\\s*==:.*$", ""));
+            warnObsoleteSections(config);
         } catch (IOException | InvalidConfigurationException e) {
             getLogger().severe("Could not read config.yml, using defaults: " + e.getMessage());
         }
         settings = Settings.load(config, getLogger());
+    }
+
+    /** Sections left over from the old plugin's config that this version no longer uses. */
+    private void warnObsoleteSections(YamlConfiguration config) {
+        if (config.isSet("generalSettings")) {
+            getLogger().warning("config.yml: 'generalSettings' is no longer used and can be removed.");
+        }
+        if (config.isSet("carrySettings.throwForce")) {
+            getLogger().warning("config.yml: 'carrySettings.throwForce' is no longer used and can be removed.");
+        }
     }
 }

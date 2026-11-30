@@ -1,9 +1,10 @@
 # Sneak + right-click with an empty hand to pick up an entity.
 # Press sneak again to put it down.
 
-# Allow picking up entities that already have passengers
-# (players with pickmeup.bypass.nostack ignore this)
-allowStacking: false
+carrySettings:
+  # Allow picking up entities that already have passengers
+  # (players with pickmeup.bypass.nostack ignore this)
+  allowStacking: true
 
 mobSettings:
   allowPlayers: true

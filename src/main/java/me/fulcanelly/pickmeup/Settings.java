@@ -36,8 +36,8 @@ public final class Settings {
     private final Set<String> worlds;
 
     private Settings(FileConfiguration c, Logger log) {
-        // carrySettings.allowStacking is the key used by the old plugin's config
-        allowStacking = c.getBoolean("allowStacking", c.getBoolean("carrySettings.allowStacking", false));
+        // top-level "allowStacking" was written by earlier builds of this plugin, keep reading it as a fallback
+        allowStacking = c.getBoolean("carrySettings.allowStacking", c.getBoolean("allowStacking", false));
 
         allowPlayers = c.getBoolean("mobSettings.allowPlayers", true);
         allowAllPeacefulMobs = c.getBoolean("mobSettings.allowAllPeacefulMobs", true);
