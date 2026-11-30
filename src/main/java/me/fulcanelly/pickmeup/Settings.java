@@ -5,6 +5,7 @@ import org.bukkit.World;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
@@ -25,6 +26,7 @@ public final class Settings {
     private final boolean allowStacking;
 
     private final boolean allowPlayers;
+    private final boolean allowItems;
     private final boolean allowAllPeacefulMobs;
     private final boolean allowAllHostileMobs;
     private final boolean requirePermission;
@@ -40,6 +42,7 @@ public final class Settings {
         allowStacking = c.getBoolean("carrySettings.allowStacking", c.getBoolean("allowStacking", false));
 
         allowPlayers = c.getBoolean("mobSettings.allowPlayers", true);
+        allowItems = c.getBoolean("mobSettings.allowItems", true);
         allowAllPeacefulMobs = c.getBoolean("mobSettings.allowAllPeacefulMobs", true);
         allowAllHostileMobs = c.getBoolean("mobSettings.allowAllHostileMobs", false);
         requirePermission = c.getBoolean("mobSettings.requirePermission", false);
@@ -60,7 +63,15 @@ public final class Settings {
         return worlds.contains(world.getName()) != blacklist;
     }
 
+    /** Dropped items: the entity type is called ITEM or DROPPED_ITEM depending on the server, so use a fixed name. */
+    public boolean canPickUpItem(Player player) {
+        if (!allowItems) return false;
+        return !requirePermission || player.hasPermission(PERM_PICKUP + "item");
+    }
+
     public boolean canPickUp(Player player, Entity entity) {
+        if (entity instanceof Item) return canPickUpItem(player);
+
         EntityType type = entity.getType();
 
         if (requirePermission && !player.hasPermission(PERM_PICKUP + type.name().toLowerCase())) return false;
