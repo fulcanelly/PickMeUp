@@ -1,0 +1,34 @@
+# Sneak + right-click with an empty hand to pick up an entity.
+# Press sneak again to put it down.
+
+# Allow picking up entities that already have passengers
+# (players with pickmeup.bypass.nostack ignore this)
+allowStacking: false
+
+mobSettings:
+  allowPlayers: true
+  allowAllPeacefulMobs: true
+  allowAllHostileMobs: false
+  # If true, players need pickmeup.pickup.<entity_type> (e.g. pickmeup.pickup.pig)
+  requirePermission: false
+  # Always allowed, regardless of the flags above
+  allowedMobs:
+    - PIG
+    - CHICKEN
+    - RABBIT
+    - WOLF
+    - BOAT
+    - SHEEP
+    - PARROT
+  # Never allowed
+  blackListedMobs:
+    - ENDER_DRAGON
+    - WITHER
+
+worldSettings:
+  # false: works in all worlds
+  restrictWorlds: false
+  # false: only the listed worlds, true: every world except the listed ones
+  blacklist: false
+  worlds:
+    - world

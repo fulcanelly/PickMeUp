@@ -1,0 +1,20 @@
+name: ${project.name}
+version: ${project.version}
+description: ${project.description}
+author: ${author}
+main: ${mainClass}
+api-version: 1.13
+
+commands:
+  pickmeup:
+    description: PickMeUp main command
+    usage: /<command> reload
+    aliases: [pmu]
+
+permissions:
+  pickmeup.reload:
+    description: Allows reloading the config
+    default: op
+  pickmeup.bypass.nostack:
+    description: Allows picking up entities that already carry passengers
+    default: op
