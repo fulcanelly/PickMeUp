@@ -8,6 +8,8 @@ carrySettings:
 
 mobSettings:
   allowPlayers: true
+  # Dropped items: sneak + right-click while looking at one. Needs pickmeup.pickup.item if requirePermission is on
+  allowItems: true
   allowAllPeacefulMobs: true
   allowAllHostileMobs: false
   # If true, players need pickmeup.pickup.<entity_type> (e.g. pickmeup.pickup.pig)

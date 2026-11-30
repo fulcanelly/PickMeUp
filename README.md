@@ -5,6 +5,8 @@
 
 Sneak and click with empty hand on entity you want to pick. Sneak again to put it down.
 
+Dropped items work too: sneak and right-click while looking at an item lying within reach, it sits on your head until you put it down.
+
 ![alt text](imgs/image-1.png)
 
 ![alt text](imgs/image-2.png)
@@ -12,7 +14,7 @@ Sneak and click with empty hand on entity you want to pick. Sneak again to put i
 # Config
 
 `plugins/PickMeUp/config.yml` is generated on first start, apply changes with `/pickmeup reload`.
-Every key is optional. A missing one is `false`, except `allowPlayers` and `allowAllPeacefulMobs` which are `true`; missing mob lists are empty.
+Every key is optional. A missing one is `false`, except `allowPlayers`, `allowItems` and `allowAllPeacefulMobs` which are `true`; missing mob lists are empty.
 
 ```yml
 carrySettings:
@@ -22,6 +24,8 @@ carrySettings:
 
 mobSettings:
   allowPlayers: true
+  # Dropped items: sneak + right-click while looking at one. Needs pickmeup.pickup.item if requirePermission is on
+  allowItems: true
   allowAllPeacefulMobs: true
   allowAllHostileMobs: false
   # If true, players need pickmeup.pickup.<entity_type> (e.g. pickmeup.pickup.pig)
